@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://layanalfaifi.github.io/sitemap.xml
