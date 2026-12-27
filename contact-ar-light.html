@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://layanalfaifi.github.io/og.jpg">
 <link rel="canonical" href="https://layanalfaifi.github.io/contact-ar-light.html">
 <link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=IBM+Plex+Sans:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:rgba(246,246,248,1)}
@@ -49,7 +49,7 @@ document.addEventListener('click',function(e){
   const el=e.target.closest('.clk'); if(!el) return;
   if(el.dataset.swap){const t=document.getElementById(el.dataset.swap); if(t){const set=t.parentElement;[...set.children].forEach(v=>v.classList.toggle('on',v===t));} e.stopPropagation();return;}
   if(el.dataset.go){location.href=el.dataset.go;return;}
-  if(el.dataset.scroll){const t=document.getElementById(el.dataset.scroll); if(t){const z=parseFloat(document.documentElement.style.zoom)||1;window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-0,behavior:'smooth'});}return;}
+  if(el.dataset.scroll){const t=document.getElementById(el.dataset.scroll); if(!t){window.scrollTo({top:0,behavior:'smooth'});return;} if(t){const z=parseFloat(document.documentElement.style.zoom)||1;window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-0,behavior:'smooth'});}return;}
   if(el.dataset.url){const u=el.dataset.url; if(u.startsWith('mailto:')||u.startsWith('tel:'))location.href=u; else window.open(u,'_blank');return;}
   if(el.dataset.back){history.length>1?history.back():location.href='index.html';}
 });
