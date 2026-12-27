@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://layanalfaifi.github.io/og.jpg">
 <link rel="canonical" href="https://layanalfaifi.github.io/banknote-en-light.html">
 <link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:rgba(246,246,248,1)}
@@ -21,7 +21,7 @@ body{overflow-x:hidden}
 #fixed{position:fixed;left:0;top:0;width:1440px;height:0;z-index:50;direction:ltr}
 .clk{cursor:pointer}
 .var{display:none} .var.on{display:block}
-.sa,.sa *{transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1),height .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.sa,.sa *{transition:left .8s cubic-bezier(.22,1,.36,1),top .8s cubic-bezier(.22,1,.36,1),width .8s cubic-bezier(.22,1,.36,1),height .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),opacity .5s ease-out}
 #m{display:none}
 @media (max-width:820px){#stage,#fixed{display:none!important} #m{display:block} body{overflow-x:hidden}}
 #m,#m *{box-sizing:border-box} #m .sb{overflow:hidden} #m .sbi{transform-origin:0 0} #m img{max-width:100%}
@@ -57,14 +57,14 @@ document.addEventListener('click',function(e){
 function kpath(n,root){const a=[];while(n&&n!==root){if(n.dataset&&n.dataset.k!==undefined){let i=0,s=n.previousElementSibling;while(s){if(s.dataset&&s.dataset.k===n.dataset.k)i++;s=s.previousElementSibling;}a.push(n.dataset.k+'#'+i);}n=n.parentElement;}return a.reverse().join('/');}
 document.querySelectorAll('[data-hover]').forEach(function(el){
   const v=el.closest('.var'); if(!v) return; const tgt=document.getElementById(el.dataset.hover); if(!tgt||tgt===v) return;
-  const map=new Map(); tgt.querySelectorAll('[data-k]').forEach(n=>{const k=kpath(n,tgt); if(!map.has(k)) map.set(k,n);});
+  const troot=tgt.firstElementChild||tgt; const map=new Map(); troot.querySelectorAll('[data-k]').forEach(n=>{const k=kpath(n,troot); if(!map.has(k)) map.set(k,n);});
   let done=false;
   function open(){
     if(done) return; done=true; v.classList.add('sa');
-    v.querySelectorAll('[data-k]').forEach(n=>{const m=map.get(kpath(n,v)); if(!m) return;
+    el.querySelectorAll('[data-k]').forEach(n=>{const m=map.get(kpath(n,el)); if(!m) return;
       ['left','top','width','height','background','border-radius'].forEach(p=>{const val=m.style.getPropertyValue(p); if(val) n.style.setProperty(p,val);});
       n.style.setProperty('opacity',m.style.getPropertyValue('opacity')||'1'); n.style.setProperty('transform',m.style.getPropertyValue('transform')||'none');});
-    setTimeout(()=>{[...v.parentElement.children].forEach(x=>x.classList.toggle('on',x===tgt));},520);
+    setTimeout(()=>{[...v.parentElement.children].forEach(x=>x.classList.toggle('on',x===tgt));},900);
   }
   el.addEventListener('mouseenter',open);
   if(window.matchMedia('(hover: none)').matches||window.innerWidth<=820){
